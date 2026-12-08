@@ -3,52 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="StanTech-TEST 規則版本管理作品集，展示如何讓 AI 使用已核准、可追溯的知識。">
-  <title>StanTech-TEST｜知識治理案例</title>
+  <meta name="description" content="StanTech-TEST 知識治理工作台，可新增、搜尋、送審與發布有來源的規則。">
+  <title>StanTech-TEST｜知識治理工作台</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="governance.js" defer></script>
   <script src="demo.js" defer></script>
 </head>
 <body>
   <header class="masthead"><div class="shell masthead-inner">
-    <span class="author">Stanley Cheng <span>鄭至翔</span></span><a href="#demo">開始體驗 ↓</a>
+    <span class="author">Stanley Cheng <span>鄭至翔</span></span><a href="#demo">開啟工作台 ↓</a>
   </div></header>
   <main>
     <section class="hero shell" aria-labelledby="title">
       <div><p class="scope">StanTech-TEST · 商業分析作品集</p><h1 id="title">讓 AI 找到<br><strong>現行規則</strong>。</h1></div>
-      <div class="hero-copy"><p>當一份作業規則更新，AI 還會不會用到舊版本？用一個合成案例體驗搜尋、審核和版本取代。</p><p class="muted">設計參考 StanTech-ForMe 的本機知識治理。</p></div>
+      <div class="hero-copy"><p>將一份規則從草案推進到現行版。用標題、來源或內容搜尋，查看版本沿革，並確認每一次審核如何被記錄。</p><p class="muted">工作台在瀏覽器本機執行。預載資料為合成範例。</p></div>
     </section>
     <section class="workspace" id="demo" aria-labelledby="demo-title"><div class="shell">
-      <h2 id="demo-title">設備借用規則</h2>
-      <noscript><p>開啟 JavaScript 後即可操作。README 也附有完整操作說明。</p></noscript>
-      <div id="interactive" class="case-grid" hidden>
-        <section class="scenario" aria-labelledby="search-title">
-          <h3 id="search-title">搜尋知識庫</h3>
-          <p>現行版本為「借用上限 7 天」。管理員提出「借用上限 10 天」的草案，等待審核。</p>
-          <div class="record-controls" role="group" aria-label="搜尋範圍">
-            <button type="button" data-filter="active" aria-pressed="true">只看現行</button>
-            <button type="button" data-filter="all" aria-pressed="false">查看版本</button>
-          </div>
-          <div class="results" id="results" aria-live="polite"></div>
-        </section>
-        <section class="operation" aria-labelledby="operation-title">
-          <div class="operation-header"><h3 id="operation-title">發布流程</h3><span id="state-label">等待送審</span></div>
-          <label class="role-label" for="role">操作角色</label>
+      <h2 id="demo-title">知識治理工作台</h2>
+      <noscript><p>開啟 JavaScript 後即可操作。README 附有測試方式。</p></noscript>
+      <div id="interactive" hidden>
+        <div class="workbar">
+          <label for="role">操作角色</label>
           <select id="role"><option value="editor">資料整理人</option><option value="reviewer">審核人</option></select>
-          <p>資料整理人送出草案，審核人核准發布。發布後，舊版會標為已取代，仍可查看來源與紀錄。</p>
-          <div class="actions" id="actions">
-            <button type="button" data-action="submit">送審</button>
-            <button type="button" data-action="publish">核准發布</button>
-          </div>
-          <p id="feedback" role="status" aria-atomic="true"></p>
-        </section>
-        <section class="audit" aria-labelledby="audit-title">
-          <div class="operation-header"><h3 id="audit-title">操作紀錄</h3><button class="reset" id="reset" type="button">重置案例</button></div>
-          <p id="empty-log">此處會記錄操作的人、執行結果及原因。</p>
-          <ol id="audit-log"></ol>
-        </section>
+          <button type="button" id="new-record">新增規則</button>
+          <button type="button" id="export">匯出資料</button>
+        </div>
+        <p id="feedback" role="status" aria-atomic="true"></p>
+        <div class="case-grid">
+          <section class="scenario" aria-labelledby="search-title">
+            <h3 id="search-title">搜尋知識庫</h3>
+            <label for="query">標題、來源或內文</label>
+            <input id="query" type="search" placeholder="例如：設備借用">
+            <div class="filters">
+              <label>狀態 <select id="status-filter"><option value="active">現行</option><option value="all">全部版本</option><option value="draft">草案</option><option value="pending">待審</option><option value="returned">已退回</option><option value="superseded">已取代</option></select></label>
+              <label>分類 <select id="category-filter"><option value="all">全部分類</option></select></label>
+            </div>
+            <p id="result-count" aria-live="polite"></p>
+            <ul class="results" id="results"></ul>
+          </section>
+          <section class="operation" aria-labelledby="record-heading">
+            <h3 id="record-heading">規則詳情</h3>
+            <p id="empty-detail">選取一筆規則，或新增一筆規則。</p>
+            <div id="detail" hidden>
+              <div class="operation-header"><h4 id="record-title"></h4><span id="state-label"></span></div>
+              <p id="record-source"></p>
+              <div class="case-fact" id="record-content"></div>
+              <div id="record-actions" class="actions"></div>
+              <form id="return-form" hidden>
+                <label for="return-reason">退回原因</label>
+                <input id="return-reason" maxlength="160" required>
+                <button type="submit">確認退回</button>
+              </form>
+              <h4 class="lineage-title">版本沿革</h4>
+              <ul id="lineage"></ul>
+            </div>
+            <form id="record-form" hidden>
+              <label for="record-input-title">規則標題</label>
+              <input id="record-input-title" name="title" maxlength="100" required>
+              <label for="record-input-category">分類</label>
+              <select id="record-input-category" name="category" required></select>
+              <label for="record-input-source">來源或依據</label>
+              <input id="record-input-source" name="source" maxlength="160" required>
+              <label for="record-input-content">規則內容</label>
+              <textarea id="record-input-content" name="content" rows="5" maxlength="1800" required></textarea>
+              <div class="actions"><button type="submit">儲存草案</button><button type="button" id="cancel-edit">取消</button></div>
+            </form>
+          </section>
+          <section class="audit" aria-labelledby="audit-title">
+            <div class="operation-header"><h3 id="audit-title">操作紀錄</h3><button class="reset" id="reset" type="button">重置示範資料</button></div>
+            <p id="empty-log">新增、儲存、送審、退回和發布後，會在此留下紀錄。</p>
+            <ol id="audit-log"></ol>
+          </section>
+        </div>
       </div>
     </div></section>
   </main>
-  <footer class="shell">案例資料為合成範例。前端示範由 AI 協作實作。</footer>
+  <footer class="shell">本機展示版。角色選擇用於體驗流程，請勿輸入私人資料。前端由 AI 協作實作。</footer>
 </body>
 </html>
