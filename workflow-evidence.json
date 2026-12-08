@@ -1,0 +1,86 @@
+{
+  "scenario": "設備借用規則（合成）",
+  "phases": [
+    {
+      "step": "預載草案",
+      "draftStatus": "draft",
+      "activeRevision": 1
+    },
+    {
+      "step": "整理人越權發布被拒絕",
+      "draftStatus": "draft",
+      "activeRevision": 1
+    },
+    {
+      "step": "送審新版",
+      "draftStatus": "pending",
+      "activeRevision": 1
+    },
+    {
+      "step": "退回修訂",
+      "draftStatus": "returned",
+      "activeRevision": 1
+    },
+    {
+      "step": "重新送審並發布新版",
+      "draftStatus": "active",
+      "activeRevision": 2
+    }
+  ],
+  "history": [
+    {
+      "revision": 2,
+      "status": "active",
+      "source": "設備管理修訂單 §2（合成）",
+      "content": "設備最長可借用 10 天。延長申請須在到期前至少 1 天提出。"
+    },
+    {
+      "revision": 1,
+      "status": "superseded",
+      "source": "設備借用手冊 §3.1（合成）",
+      "content": "設備最長可借用 7 天。歸還時由行政窗口確認設備及配件齊全。"
+    }
+  ],
+  "audit": [
+    {
+      "time": "2026-01-12T03:00:00.000Z",
+      "role": "editor",
+      "action": "submit",
+      "id": 2,
+      "title": "設備借用規則",
+      "detail": ""
+    },
+    {
+      "time": "2026-01-12T03:01:00.000Z",
+      "role": "reviewer",
+      "action": "return",
+      "id": 2,
+      "title": "設備借用規則",
+      "detail": "請補充逾期延長時限。"
+    },
+    {
+      "time": "2026-01-12T03:02:00.000Z",
+      "role": "editor",
+      "action": "update",
+      "id": 2,
+      "title": "設備借用規則",
+      "detail": ""
+    },
+    {
+      "time": "2026-01-12T03:03:00.000Z",
+      "role": "editor",
+      "action": "submit",
+      "id": 2,
+      "title": "設備借用規則",
+      "detail": ""
+    },
+    {
+      "time": "2026-01-12T03:04:00.000Z",
+      "role": "reviewer",
+      "action": "publish",
+      "id": 2,
+      "title": "設備借用規則",
+      "detail": ""
+    }
+  ]
+}
