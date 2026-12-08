@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "nextId": 5,
+  "records": [
+    {
+      "id": 1,
+      "lineage": 1,
+      "revision": 1,
+      "category": "行政",
+      "title": "設備借用規則",
+      "source": "設備借用手冊 §3.1（合成）",
+      "content": "設備最長可借用 7 天。歸還時由行政窗口確認設備及配件齊全。",
+      "status": "superseded",
+      "replaces": null
+    },
+    {
+      "id": 2,
+      "lineage": 1,
+      "revision": 2,
+      "category": "行政",
+      "title": "設備借用規則",
+      "source": "設備管理修訂單 §2（合成）",
+      "content": "設備最長可借用 10 天。延長申請須在到期前至少 1 天提出。",
+      "status": "active",
+      "replaces": 1
+    },
+    {
+      "id": 3,
+      "lineage": 3,
+      "revision": 1,
+      "category": "研究",
+      "title": "研究資料來源檢查",
+      "source": "研究作業手冊 §2（合成）",
+      "content": "資料須記錄來源、資料日期和適用範圍。",
+      "status": "active",
+      "replaces": null
+    },
+    {
+      "id": 4,
+      "lineage": 4,
+      "revision": 1,
+      "category": "風控",
+      "title": "異常案件送審",
+      "source": "作業治理手冊 §5（合成）",
+      "content": "異常案件應列出經過、初步影響及下一位處理人。",
+      "status": "active",
+      "replaces": null
+    }
+  ],
+  "audit": [
+    {
+      "time": "2026-01-12T03:00:00.000Z",
+      "role": "editor",
+      "action": "submit",
+      "id": 2,
+      "title": "設備借用規則",
+      "detail": ""
+    },
+    {
+      "time": "2026-01-12T03:01:00.000Z",
+      "role": "reviewer",
+      "action": "return",
+      "id": 2,
+      "title": "設備借用規則",
+      "detail": "請補充逾期延長時限。"
+    },
+    {
+      "time": "2026-01-12T03:02:00.000Z",
+      "role": "editor",
+      "action": "update",
+      "id": 2,
+      "title": "設備借用規則",
+      "detail": ""
+    },
+    {
+      "time": "2026-01-12T03:03:00.000Z",
+      "role": "editor",
+      "action": "submit",
+      "id": 2,
+      "title": "設備借用規則",
+      "detail": ""
+    },
+    {
+      "time": "2026-01-12T03:04:00.000Z",
+      "role": "reviewer",
+      "action": "publish",
+      "id": 2,
+      "title": "設備借用規則",
+      "detail": ""
+    }
+  ]
+}

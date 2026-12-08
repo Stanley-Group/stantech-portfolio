@@ -1,0 +1,59 @@
+{
+  "revision_count": 4,
+  "audit_event_count": 5,
+  "current_revisions": [
+    {
+      "id": 2,
+      "title": "設備借用規則",
+      "revision": 2,
+      "source": "設備管理修訂單 §2（合成）",
+      "replaces_revision": 1
+    },
+    {
+      "id": 3,
+      "title": "研究資料來源檢查",
+      "revision": 1,
+      "source": "研究作業手冊 §2（合成）",
+      "replaces_revision": null
+    },
+    {
+      "id": 4,
+      "title": "異常案件送審",
+      "revision": 1,
+      "source": "作業治理手冊 §5（合成）",
+      "replaces_revision": null
+    }
+  ],
+  "review_times": [
+    {
+      "id": 2,
+      "title": "設備借用規則",
+      "revision": 2,
+      "submitted_at": "2026-01-12T03:03:00.000Z",
+      "published_at": "2026-01-12T03:04:00.000Z",
+      "review_seconds": 60
+    }
+  ],
+  "actions_by_role": [
+    {
+      "role": "editor",
+      "action": "submit",
+      "count": 2
+    },
+    {
+      "role": "editor",
+      "action": "update",
+      "count": 1
+    },
+    {
+      "role": "reviewer",
+      "action": "publish",
+      "count": 1
+    },
+    {
+      "role": "reviewer",
+      "action": "return",
+      "count": 1
+    }
+  ]
+}

@@ -19,3 +19,15 @@ node --test tests/governance.test.cjs
 ```
 
 腳本使用一組固定的示範日期，執行斷言後輸出狀態、版本歷史與稽核紀錄。角色是合成情境，仍可在工作台用自己的範例操作。越權嘗試由驗收腳本驗證，不加入成功操作的本機稽核紀錄。這份示範不含 StanTech-ForMe 的原始記憶或資料，前端由 AI 協作實作。
+
+## 如何用 SQL 核對發布結果
+
+[合成快照](sample_snapshot.json) · [Python 與 SQL](audit_report.py) · [查詢輸出](audit-results.json) · [測試](test_audit_report.py)
+
+SQLite 以版本 ID 對照操作紀錄，並以版本欄位回查被取代的規則。合成案例共 4 筆版本和 5 筆操作，其中設備借用的現行版為 v2，來源是修訂單，前版是 v1。v2 曾被退回，所以計算審核時間時使用最後一次送審（03:03 UTC）到發布（03:04 UTC），結果為 60 秒。測試也檢查操作指到不存在的版本，以及同一規則出現兩個現行版本的情況。
+
+```sh
+node workflow-evidence.cjs --snapshot > demo-snapshot.json
+python3 audit_report.py demo-snapshot.json
+python3 -m unittest -v test_audit_report
+```

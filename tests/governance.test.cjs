@@ -12,6 +12,18 @@ test('搜尋預設只找現行版，可依狀態、分類和關鍵字查找', ()
   assert.equal(g.search(state.records, { query: '設備', status: 'all', category: '研究' }).length, 0);
 });
 
+test('搜尋先篩選可見版本，再依標題、內容、來源排序', () => {
+  const records = [
+    { id: 1, title: '設備借用', source: '設備手冊', content: '申請表', status: 'active' },
+    { id: 2, title: '表單', source: '設備借用', content: '操作方式', status: 'active' },
+    { id: 3, title: '指引', source: '管理手冊', content: '設備借用', status: 'active' },
+    { id: 4, title: '設備借用', source: '新手冊', content: '未核准', status: 'draft' },
+  ];
+  assert.deepEqual(g.search(records, { query: '設備借用' }).map(r => r.id), [1, 3, 2]);
+  assert.deepEqual(g.search(records, { query: '設備借用', status: 'all' }).map(r => r.id), [4, 1, 3, 2]);
+  assert.deepEqual(g.search(records).map(r => r.id), [3, 2, 1]);
+});
+
 test('新增規則經過送審、退回修改、再送審和首次發布', () => {
   const base = g.demoState();
   const draft = apply(base, 'create', 'editor', null, { input: sample });

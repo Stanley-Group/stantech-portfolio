@@ -35,12 +35,22 @@ const StanTechGovernance = (() => {
   }
 
   function search(records, { query = '', status = 'active', category = 'all' } = {}) {
-    const terms = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
-    return records.filter((record) =>
-      (status === 'all' || record.status === status) &&
-      (category === 'all' || record.category === category) &&
-      terms.every((term) => [record.title, record.source, record.content].join(' ').toLocaleLowerCase().includes(term))
-    ).sort((a, b) => b.id - a.id);
+    const phrase = query.toLocaleLowerCase().trim();
+    const terms = [...new Set(phrase.split(/\s+/).filter(Boolean))];
+    const matches = [];
+    for (const record of records) {
+      if (status !== 'all' && record.status !== status) continue;
+      if (category !== 'all' && record.category !== category) continue;
+      const [title, source, content] = [record.title, record.source, record.content]
+        .map((field) => field.toLocaleLowerCase());
+      if (!terms.every((term) => [title, source, content].some((field) => field.includes(term)))) continue;
+      const termScore = terms.reduce((score, term) => score + (title.includes(term) ? 4
+        : content.includes(term) ? 2 : 1), 0);
+      const phraseScore = phrase && title.includes(phrase) ? 6 : 0;
+      matches.push({ record, score: termScore + phraseScore });
+    }
+    return matches.sort((a, b) => b.score - a.score || b.record.id - a.record.id)
+      .map(({ record }) => record);
   }
 
   function transition(previous, command, timestamp = new Date().toISOString()) {

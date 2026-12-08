@@ -36,4 +36,11 @@ assert.equal(state.records.find((record) => record.id === 1).status, 'superseded
 assert.deepEqual(g.decode(JSON.stringify(state)), state);
 const history = g.search(state.records, { ...query, status: 'all' })
   .map(({ revision, status, source, content }) => ({ revision, status, source, content }));
-console.log(JSON.stringify({ scenario: '設備借用規則（合成）', phases, history, audit: state.audit }, null, 2));
+const mode = process.argv[2];
+if ((mode && mode !== '--snapshot') || process.argv.length > 3) {
+  console.error('Usage: node workflow-evidence.cjs [--snapshot]');
+  process.exitCode = 2;
+} else {
+  const output = mode === '--snapshot' ? state : { scenario: '設備借用規則（合成）', phases, history, audit: state.audit };
+  console.log(JSON.stringify(output, null, 2));
+}

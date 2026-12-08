@@ -1,6 +1,6 @@
 # StanTech-TEST｜知識治理工作台
 
-[驗收結果與程式](evidence.html)　[資料模型與驗收條件](EVIDENCE.md)
+[互動工作台](index.html)　[驗收與 SQL 分析結果](evidence.html)　[資料模型與驗收條件](EVIDENCE.md)
 
 鄭至翔 · 商業分析與知識治理作品集
 
@@ -26,9 +26,30 @@
 
 設計參考 StanTech-ForMe 的治理概念。工作台以 HTML、CSS、JavaScript 和瀏覽器本機儲存實作。角色切換是本機示範，沒有伺服器驗證或多人協作。操作紀錄可用於展示流程，但瀏覽器本機資料可以被使用者修改。若瀏覽器停用本機儲存，可在本次頁面開啟期間操作。預載資料為合成範例，AI 協作實作。
 
-## 測試
+## 程式架構與重現方式
 
-使用 Node.js 18 或以上執行 `node --test tests/governance.test.cjs`，會檢查搜尋、送審與退回、版本取代及狀態驗證。
+| 路徑 | 資料如何流動 | 可檢查的輸出 |
+| --- | --- | --- |
+| [搜尋與審核](governance.js) | 將現行版和待處理版分開，篩選後依標題、內容與來源排序。送審、退回、發布都由同一套版本規則處理 | [互動工作台](index.html)可確認預設搜尋與版本沿革 |
+| [重現流程](workflow-evidence.cjs) | 以固定時間和合成角色執行同一套工作台規則 | [流程驗收結果](workflow-evidence.json)及可重建的[匯出快照](sample_snapshot.json) |
+| [稽核分析](audit_report.py) | 將快照載入 SQLite，用外鍵關聯紀錄與版本，再以 SQL 找出每次發布對應的最近一次送審 | [分析結果](audit-results.json)列出 4 筆版本、5 筆操作與 1 筆 60 秒的示範審核時間 |
+
+使用 Node.js 18 和 Python 3.9 以上，兩者皆無第三方套件依賴。
+
+```sh
+node workflow-evidence.cjs
+node --test tests/governance.test.cjs
+python3 audit_report.py
+python3 -m unittest -v test_audit_report
+```
+
+也可將工作台匯出的 JSON 交給同一份分析程式，例如 `python3 audit_report.py stantech-records.json`。SQLite 只在記憶體建立，分析輸出到終端機。合成情境的 60 秒是固定測試時間，供核對 SQL 的取法。
+
+搜尋設計參考 StanTech-ForMe 的「先依狀態篩選，再對內容命中計分」。這個公開版本採工作台自己的合成紀錄和資料模型，公開的 SQL 報表讀取工作台匯出的快照。
+
+## English summary
+
+An AI-assisted knowledge-governance prototype inspired by StanTech-ForMe. Search prioritizes current rules and ranks matches by field. A reproducible workflow creates a synthetic audit snapshot, with a SQLite report linking published revisions to the corresponding submissions and summarizing activity by role.
 
 ## 放到 GitHub Pages
 
